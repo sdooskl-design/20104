@@ -20,7 +20,6 @@
             height: 100vh;
         }
 
-        /* 채팅방 전체 컨테이너 */
         .chat-container {
             width: 100%;
             max-width: 600px;
@@ -33,7 +32,6 @@
             overflow: hidden;
         }
 
-        /* 헤더 */
         .chat-header {
             background-color: #4f46e5;
             color: white;
@@ -52,7 +50,6 @@
             border-radius: 50%;
         }
 
-        /* 메시지 창 */
         .chat-messages {
             flex: 1;
             padding: 20px;
@@ -63,7 +60,6 @@
             background-color: #f8fafc;
         }
 
-        /* 말풍선 공통 스타일 */
         .message {
             max-width: 75%;
             padding: 12px 16px;
@@ -73,7 +69,6 @@
             word-break: break-word;
         }
 
-        /* 유저 메시지 */
         .message.user {
             background-color: #4f46e5;
             color: white;
@@ -81,7 +76,6 @@
             border-bottom-right-radius: 2px;
         }
 
-        /* AI 메시지 */
         .message.bot {
             background-color: #e2e8f0;
             color: #1e293b;
@@ -89,7 +83,6 @@
             border-bottom-left-radius: 2px;
         }
 
-        /* 입력창 영역 */
         .chat-input-area {
             padding: 16px;
             background-color: #ffffff;
@@ -128,7 +121,6 @@
             background-color: #4338ca;
         }
 
-        /* 로딩 애니메이션 (AI가 답변 생각 중일 때) */
         .typing-indicator {
             display: flex;
             gap: 4px;
@@ -170,76 +162,6 @@
     </div>
 </div>
 
-<script>
-    const chatMessages = document.getElementById('chatMessages');
-    const chatInput = document.getElementById('chatInput');
-    const sendBtn = document.getElementById('sendBtn');
-
-    // 메시지 추가 함수
-    function appendMessage(text, sender) {
-        const messageDiv = document.createElement('div');
-        messageDiv.classList.add('message', sender);
-        messageDiv.innerText = text;
-        chatMessages.appendChild(messageDiv);
-        
-        // 스크롤을 항상 가장 아래로 이동
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    // 로딩 인디케이터(점 세 개 춤추는 효과) 추가 함수
-    function showTypingIndicator() {
-        const indicatorDiv = document.createElement('div');
-        indicatorDiv.classList.add('message', 'bot', 'typing-container');
-        indicatorDiv.id = 'typingIndicator';
-        indicatorDiv.innerHTML = `
-            <div class="typing-indicator">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        `;
-        chatMessages.appendChild(indicatorDiv);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    // 로딩 인디케이터 제거 함수
-    function removeTypingIndicator() {
-        const indicator = document.getElementById('typingIndicator');
-        if (indicator) {
-            indicator.remove();
-        }
-    }
-
-    // 전송 버튼 클릭 및 엔터 키 입력 시 실행될 메인 함수
-    function handleSendMessage() {
-        const messageText = chatInput.value.trim();
-        if (messageText === '') return;
-
-        // 1. 유저 메시지 화면에 추가
-        appendMessage(messageText, 'user');
-        chatInput.value = ''; // 입력창 초기화
-
-        // 2. AI 답변 대기 상태(로딩) 표시
-        showTypingIndicator();
-
-        // 3. 가상 AI 답변 시뮬레이션 (1초 뒤 답변)
-        // 나중에 이 부분에 fetch() 등을 사용해 실제 AI API를 연결하시면 됩니다.
-        setTimeout(() => {
-            removeTypingIndicator();
-            const botResponse = `"${messageText}"라고 말씀하셨군요! 추가로 궁금한 점이 있으신가요?`;
-            appendMessage(botResponse, 'bot');
-        }, 1200);
-    }
-
-    // 이벤트 리스너 등록
-    sendBtn.addEventListener('click', handleSendMessage);
-    chatInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault(); // 엔터 키로 인한 줄바꿈 방지
-            handleSendMessage();
-        }
-    });
-</script>
-
+<script src="chat.js"></script>
 </body>
 </html>
